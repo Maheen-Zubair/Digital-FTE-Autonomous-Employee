@@ -1,0 +1,30 @@
+# === Credentials & Secrets ===
+credentials.json
+token.json
+.env
+
+# === Watcher State ===
+.processed_ids.json
+
+# === Python ===
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+
+# === Obsidian ===
+.obsidian/
+
+# === OS ===
+.DS_Store
+Thumbs.db
+*.tmp
+*.swp
+
+# === IDE ===
+.vscode/
+.idea/
