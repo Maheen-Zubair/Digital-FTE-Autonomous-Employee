@@ -1,0 +1,55 @@
+[
+  {
+    "timestamp": "2026-02-10T09:00:00Z",
+    "action_id": "system",
+    "event": "watcher_event",
+    "requesting_skill": "system",
+    "action_type": "system_event",
+    "channel": "gmail",
+    "outcome": "success",
+    "details": "Gmail watcher completed: 3 new emails processed, 0 skipped, 0 errors"
+  },
+  {
+    "timestamp": "2026-02-10T09:15:00Z",
+    "action_id": "msg-20260210-001",
+    "event": "watcher_event",
+    "requesting_skill": "system",
+    "action_type": "system_event",
+    "channel": "gmail",
+    "outcome": "success",
+    "details": "Email from john@example.com processed and written to /Needs_Action/"
+  },
+  {
+    "timestamp": "2026-02-10T09:20:00Z",
+    "action_id": "reply-20260210-001",
+    "event": "approval_created",
+    "requesting_skill": "message-triage-reply",
+    "action_type": "external_reply",
+    "channel": "gmail",
+    "recipient": "john@example.com",
+    "sensitivity_flags": ["financial", "external"],
+    "approval_status": "pending",
+    "outcome": "success",
+    "details": "Draft reply created for invoice request from John Smith"
+  },
+  {
+    "timestamp": "2026-02-10T10:30:00Z",
+    "action_id": "msg-20260210-002",
+    "event": "watcher_event",
+    "requesting_skill": "system",
+    "action_type": "system_event",
+    "channel": "gmail",
+    "outcome": "success",
+    "details": "Email from sarah@clientcorp.com processed and written to /Needs_Action/"
+  },
+  {
+    "timestamp": "2026-02-10T11:00:00Z",
+    "action_id": "msg-20260210-003",
+    "event": "watcher_event",
+    "requesting_skill": "system",
+    "action_type": "system_event",
+    "channel": "gmail",
+    "outcome": "success",
+    "details": "Email from mike@partner.io processed and written to /Needs_Action/"
+  }
+]
