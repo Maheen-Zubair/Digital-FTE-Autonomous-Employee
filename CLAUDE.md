@@ -212,6 +212,9 @@ See `.specify/memory/constitution.md` for code quality, testing, performance, se
 ## Active Technologies
 - Python 3.11+ (Gmail watcher); Markdown (vault files, skills) + `google-api-python-client`, `google-auth-oauthlib`, `python-dotenv`, `pyyaml` (001-bronze-tier)
 - Local filesystem (Obsidian vault) — Markdown + YAML frontmatter for messages, JSON for logs (001-bronze-tier)
+- MCP SDK (`@anthropic/email-mcp` via npx); PowerShell 5.1+ (Task Scheduler commands) (002-silver-tier)
+- 7 Agent Skills in `.claude/skills/engineering/` — 3 Bronze + 4 Silver (002-silver-tier)
 
 ## Recent Changes
+- 002-silver-tier: Added MCP SDK (`email-mcp`), PowerShell (Task Scheduler), 4 Silver Tier Agent Skills (autonomous-planning, linkedin-automation, mcp-action, schedule-management)
 - 001-bronze-tier: Added Python 3.11+ (Gmail watcher); Markdown (vault files, skills) + `google-api-python-client`, `google-auth-oauthlib`, `python-dotenv`, `pyyaml`

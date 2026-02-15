@@ -14,6 +14,9 @@
   Modified in 1.1.0:
     - Folder Structure constraint: added /Inbox and /Logs
     - Accountability principle: added JSON MCP logging req
+  Modified in 1.2.0 (2026-02-14):
+    - Folder Structure constraint: added /Plans/ as 8th canonical folder (ADR-5)
+    - MINOR bump — new folder for autonomous planning artifacts, no principle changes
   Templates checked:
     - .specify/templates/plan-template.md: Constitution Check
       references principles dynamically. No update needed.
@@ -22,7 +25,6 @@
     - .specify/templates/tasks-template.md: No constitution-specific
       references. No update needed.
   Follow-up TODOs:
-    - Create /Inbox/ and /Logs/ vault folders
     - Build "Monday Morning CEO Briefing" skill
 -->
 
@@ -161,6 +163,7 @@
   - `/Rejected/` — owner-rejected actions (audit trail)
   - `/Done/` — completed actions (archive)
   - `/Logs/` — structured JSON logs of all MCP/external actions
+  - `/Plans/` — structured reasoning artifacts from autonomous planning
   The agent MUST NOT create ad-hoc folders outside this
   structure for workflow state management.
 
@@ -193,4 +196,4 @@
   and operates under this constitution. The handbook MUST NOT
   contradict any principle defined here.
 
-**Version**: 1.1.0 | **Ratified**: 2026-02-10 | **Last Amended**: 2026-02-10
+**Version**: 1.2.0 | **Ratified**: 2026-02-10 | **Last Amended**: 2026-02-14

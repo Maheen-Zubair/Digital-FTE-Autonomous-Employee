@@ -1,0 +1,22 @@
+[
+  {
+    "timestamp": "2026-02-15T10:27:40.639947+00:00",
+    "action_id": "fs-msg-20260215-test",
+    "event": "watcher_event",
+    "requesting_skill": "system",
+    "action_type": "system_event",
+    "channel": "filesystem",
+    "outcome": "success",
+    "details": "File msg-20260215-test.md moved from /Inbox/ to /Needs_Action/. Ready for processing."
+  },
+  {
+    "timestamp": "2026-02-15T10:27:40.651360+00:00",
+    "action_id": "fs-watcher-scan",
+    "event": "watcher_event",
+    "requesting_skill": "system",
+    "action_type": "system_event",
+    "channel": "filesystem",
+    "outcome": "success",
+    "details": "File System Watcher completed: Moved 1 file(s), 0 skipped, 0 error(s)"
+  }
+]

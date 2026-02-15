@@ -116,6 +116,101 @@ Dashboard updated: Dashboard.md
 
 ---
 
+## Weekly Briefing Mode (`--weekly-briefing`)
+
+When invoked with `--weekly-briefing`, this skill extends the standard dashboard update with a comprehensive weekly summary for the Monday Morning CEO Briefing (SC-007).
+
+### Trigger Conditions
+
+Invoke with `--weekly-briefing` when:
+- The scheduled CEO Briefing task fires (Sunday 23:59)
+- The owner requests a weekly summary manually
+- End-of-week audit is needed
+
+### Weekly Briefing Workflow
+
+#### WB Step 1: Collect Weekly Log Files
+
+1. Determine today's date and compute the prior 7-day window (Mon-Sun)
+2. For each day in the window, read `/Logs/YYYY-MM-DD.json` if it exists
+3. Parse all JSON arrays and merge into a single event list
+4. Sort events by timestamp (oldest first)
+
+If fewer than 7 log files exist, process whatever is available and note the coverage gap.
+
+#### WB Step 2: Aggregate Metrics
+
+Compute the following metrics from the merged event list:
+
+| Metric | Computation |
+|---|---|
+| **Messages received** | Count events where `event` = `watcher_event` AND `outcome` = `success` |
+| **Replies drafted** | Count events where `event` = `reply_drafted` |
+| **Replies approved & sent** | Count events where `event` = `mcp_action_executed` AND `action_type` = `external_reply` AND `outcome` = `success` |
+| **Replies rejected** | Count events where `event` = `reply_rejected` |
+| **Replies pending** | Count files currently in `/Pending_Approval/` with `original_message_id` in YAML |
+| **Plans created** | Count events where `event` = `plan_created` |
+| **Plans skipped (simple)** | Count events where `event` = `plan_skipped` |
+| **LinkedIn posts drafted** | Count events where `event` = `post_drafted` |
+| **LinkedIn posts published** | Count events where `event` = `mcp_action_executed` AND `channel` = `linkedin` AND `outcome` = `success` |
+| **Errors logged** | Count events where `outcome` = `failure` OR `outcome` = `halted` OR `outcome` = `refused` |
+| **Avg response time** | Mean time between `watcher_event` (message detected) and corresponding `mcp_action_executed` (reply sent), matched by `original_message_id`. If no matched pairs exist, report "N/A". |
+
+#### WB Step 3: Generate Weekly Summary Section
+
+Append (or replace if already present) a "## Weekly Summary" section to `Dashboard.md` using this format:
+
+```markdown
+## Weekly Summary (YYYY-MM-DD to YYYY-MM-DD)
+
+| Metric | Count |
+|---|---|
+| Messages received | N |
+| Replies drafted | N |
+| Replies approved & sent | N |
+| Replies rejected | N |
+| Replies pending | N |
+| Plans created | N |
+| LinkedIn posts drafted | N |
+| Errors logged | N |
+| Avg response time | X.X hours |
+
+**Highlights**:
+- [Notable events from the week — auto-generated from log patterns]
+- [Any errors or incidents with brief resolution status]
+- [LinkedIn engagement summary if available]
+```
+
+#### WB Step 4: Log Briefing Event
+
+Write to `/Logs/YYYY-MM-DD.json`:
+
+```json
+{
+  "timestamp": "ISO-8601",
+  "action_id": "briefing-YYYYMMDD-001",
+  "event": "briefing_generated",
+  "requesting_skill": "dashboard-update",
+  "action_type": "system_event",
+  "channel": "system",
+  "sensitivity_flags": [],
+  "approval_status": "not_required",
+  "outcome": "success",
+  "details": "Weekly CEO Briefing generated for YYYY-MM-DD to YYYY-MM-DD. Coverage: N/7 days. Metrics: N messages, N plans, N errors."
+}
+```
+
+### Weekly Briefing Error Handling
+
+| Condition | Action |
+|---|---|
+| No log files for the week | Generate empty summary with "No activity recorded" note |
+| Partial coverage (<7 days) | Generate summary with coverage warning: "Based on N/7 days of data" |
+| Log file malformed | Skip that day, note in coverage, continue with remaining files |
+| Dashboard.md missing | Create it from template first, then append weekly summary |
+
+---
+
 ## Error Handling
 
 | Condition | Action |
