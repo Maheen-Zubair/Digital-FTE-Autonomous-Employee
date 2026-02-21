@@ -1,0 +1,92 @@
+[
+  {
+    "timestamp": "2026-02-17T00:14:24.030079+00:00",
+    "action_id": "fs-watcher-scan",
+    "event": "watcher_event",
+    "requesting_skill": "system",
+    "action_type": "system_event",
+    "channel": "filesystem",
+    "outcome": "success",
+    "details": "File System Watcher completed: Moved 0 file(s), 0 skipped, 0 error(s)"
+  },
+  {
+    "timestamp": "2026-02-17T00:14:55.771638+00:00",
+    "action_id": "msg-20260217-001",
+    "event": "watcher_event",
+    "requesting_skill": "system",
+    "action_type": "system_event",
+    "channel": "gmail",
+    "outcome": "success",
+    "details": "Email from no-reply@accounts.google.com processed and written to /Needs_Action/"
+  },
+  {
+    "timestamp": "2026-02-17T00:14:56.010104+00:00",
+    "action_id": "msg-20260217-002",
+    "event": "watcher_event",
+    "requesting_skill": "system",
+    "action_type": "system_event",
+    "channel": "gmail",
+    "outcome": "success",
+    "details": "Email from no-reply@accounts.google.com processed and written to /Needs_Action/"
+  },
+  {
+    "timestamp": "2026-02-17T00:14:56.249287+00:00",
+    "action_id": "msg-20260217-003",
+    "event": "watcher_event",
+    "requesting_skill": "system",
+    "action_type": "system_event",
+    "channel": "gmail",
+    "outcome": "success",
+    "details": "Email from no-reply@accounts.google.com processed and written to /Needs_Action/"
+  },
+  {
+    "timestamp": "2026-02-17T00:14:56.253920+00:00",
+    "action_id": "system",
+    "event": "watcher_event",
+    "requesting_skill": "system",
+    "action_type": "system_event",
+    "channel": "gmail",
+    "outcome": "success",
+    "details": "Gmail watcher completed: Processed 3 new email(s), 12 skipped (duplicates), 0 error(s)"
+  },
+  {
+    "timestamp": "2026-02-17T00:18:24.246246+00:00",
+    "action_id": "msg-20260217-004",
+    "event": "watcher_event",
+    "requesting_skill": "system",
+    "action_type": "system_event",
+    "channel": "gmail",
+    "outcome": "success",
+    "details": "Email from sanazubair071@gmail.com processed and written to /Needs_Action/"
+  },
+  {
+    "timestamp": "2026-02-17T00:18:24.262708+00:00",
+    "action_id": "system",
+    "event": "watcher_event",
+    "requesting_skill": "system",
+    "action_type": "system_event",
+    "channel": "gmail",
+    "outcome": "success",
+    "details": "Gmail watcher completed: Processed 1 new email(s), 15 skipped (duplicates), 0 error(s)"
+  },
+  {
+    "timestamp": "2026-02-17T00:48:22.332459+00:00",
+    "action_id": "fs-test-fs-watcher",
+    "event": "watcher_event",
+    "requesting_skill": "system",
+    "action_type": "system_event",
+    "channel": "filesystem",
+    "outcome": "success",
+    "details": "File test-fs-watcher.md moved from /Inbox/ to /Needs_Action/. Ready for processing."
+  },
+  {
+    "timestamp": "2026-02-17T00:48:22.367839+00:00",
+    "action_id": "fs-watcher-scan",
+    "event": "watcher_event",
+    "requesting_skill": "system",
+    "action_type": "system_event",
+    "channel": "filesystem",
+    "outcome": "success",
+    "details": "File System Watcher completed: Moved 1 file(s), 0 skipped, 0 error(s)"
+  }
+]

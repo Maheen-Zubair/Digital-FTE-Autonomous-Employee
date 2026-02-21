@@ -1,0 +1,29 @@
+{
+  "name": "linkedin-mcp",
+  "version": "1.0.0",
+  "description": "A Model Context Protocol (MCP) server for creating and managing LinkedIn posts",
+  "main": "build/index.js",
+  "type": "module",
+  "bin": {
+    "linkedin-mcp": "build/index.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "start": "node build/index.js",
+    "dev": "tsx src/index.ts",
+    "prepare": "npm run build"
+  },
+  "keywords": ["mcp", "linkedin", "api"],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.0.4",
+    "axios": "^1.7.2",
+    "dotenv": "^16.4.5"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.5",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.3"
+  }
+}

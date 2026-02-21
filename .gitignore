@@ -28,3 +28,5 @@ Thumbs.db
 # === IDE ===
 .vscode/
 .idea/
+linkedin-mcp-server/.env
+linkedin-mcp-server/node_modules/
